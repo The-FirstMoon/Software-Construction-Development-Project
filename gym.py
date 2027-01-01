@@ -1,4 +1,4 @@
-"""Gym Membership Management System - version 1."""
+"""Gym Membership Management System."""
 
 PLANS = {
     "1": ("Monthly", 3000),
@@ -6,11 +6,15 @@ PLANS = {
     "3": ("Yearly", 28000),
 }
 
+ADD_MEMBER = "1"
+VIEW_MEMBERS = "2"
+EXIT = "3"
+
 
 def choose_plan():
     """Show the plans and return the chosen (name, fee)."""
-    for key, (name, fee) in PLANS.items():
-        print(f"  {key}. {name} - Rs {fee}")
+    for plan_number, (name, fee) in PLANS.items():
+        print(f"  {plan_number}. {name} - Rs {fee}")
 
     choice = input("Choose a plan: ").strip()
     while choice not in PLANS:
@@ -72,11 +76,11 @@ def main():
         show_menu()
         choice = input("Choose an option: ").strip()
 
-        if choice == "1":
+        if choice == ADD_MEMBER:
             add_member(members)
-        elif choice == "2":
+        elif choice == VIEW_MEMBERS:
             view_members(members)
-        elif choice == "3":
+        elif choice == EXIT:
             print("Goodbye!")
             break
         else:
