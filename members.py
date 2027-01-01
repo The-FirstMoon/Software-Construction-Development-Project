@@ -5,15 +5,15 @@ from plans import choose_plan
 class Member:
     """A gym member."""
 
-    def __init__(self, name, phone, plan_name, fee):
+    def __init__(self, name, phone, plan):
         self.name = name
         self.phone = phone
-        self.plan_name = plan_name
-        self.fee = fee
+        self.plan = plan
 
     def describe(self):
         """Return the member as a line of text."""
-        return f"{self.name} | {self.phone} | {self.plan_name} | Rs {self.fee}"
+        return (f"{self.name} | {self.phone} | "
+                f"{self.plan.name} | Rs {self.plan.fee()}")
 
 def ask_member_details():
     """Return (name, phone), or None if either is empty."""
@@ -33,8 +33,8 @@ def add_member(members):
         return
 
     name, phone = details
-    plan_name, fee = choose_plan()
-    members.append(Member(name, phone, plan_name, fee))
+    plan = choose_plan()
+    members.append(Member(name, phone, plan))
     print(f"{name} added.")
 
 
