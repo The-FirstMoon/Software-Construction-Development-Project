@@ -2,6 +2,18 @@
 
 from plans import choose_plan
 
+class Member:
+    """A gym member."""
+
+    def __init__(self, name, phone, plan_name, fee):
+        self.name = name
+        self.phone = phone
+        self.plan_name = plan_name
+        self.fee = fee
+
+    def describe(self):
+        """Return the member as a line of text."""
+        return f"{self.name} | {self.phone} | {self.plan_name} | Rs {self.fee}"
 
 def ask_member_details():
     """Return (name, phone), or None if either is empty."""
@@ -11,10 +23,6 @@ def ask_member_details():
         return None
     return name, phone
 
-
-def create_member(name, phone, plan_name, fee):
-    """Build a member record."""
-    return {"name": name, "phone": phone, "plan": plan_name, "fee": fee}
 
 
 def add_member(members):
@@ -26,14 +34,10 @@ def add_member(members):
 
     name, phone = details
     plan_name, fee = choose_plan()
-    members.append(create_member(name, phone, plan_name, fee))
+    members.append(Member(name, phone, plan_name, fee))
     print(f"{name} added.")
 
 
-def format_member(number, member):
-    """Return one member as a line of text."""
-    return (f"{number}. {member['name']} | {member['phone']} | "
-            f"{member['plan']} | Rs {member['fee']}")
 
 
 def view_members(members):
@@ -43,4 +47,4 @@ def view_members(members):
         return
 
     for number, member in enumerate(members, start=1):
-        print(format_member(number, member))
+        print(f"{number}. {member.describe()}")
